@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %} Update Receipe{% endblock title %}
+{% block body %}
+<div class="container">
+<form method="POST">
+    {% csrf_token %}
+  <div class="form-group">
+    <label for="exampleInputEmail1">Name</label>
+    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter Name of Food" name="name" value="{{recipe.name}}">
+  </div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Ingredients</label>
+  <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" name="ingredient">{{recipe.ingredient}}</textarea>
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Instruction</label>
+  <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"  name="instruction">{{recipe.instruction}}</textarea>
+</div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">Time</label>
+    <input type="Number" class="form-control" name="time" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter Time" value="{{recipe.time}}">
+  </div>
+<br>
+  <button type="submit" class="btn btn-primary">Update</button>
+</form>
+</div>
+{% endblock body %}
+
+
